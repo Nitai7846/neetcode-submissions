@@ -1,0 +1,27 @@
+class Solution:
+    def minimumEffortPath(self, heights: List[List[int]]) -> int:
+
+        ROWS, COLS = (len(heights), len(heights[0]))
+        vis = set()
+        minHeap = [(0,0,0)]
+        directions = [[0,1],[0,-1],[1,0],[-1,0]]
+
+
+        while minHeap:
+
+            diff,r,c = heapq.heappop(minHeap)
+            if (r,c) in vis:
+                continue 
+            vis.add((r,c))
+
+            if (r,c) == (ROWS-1, COLS-1):
+                return diff
+            
+            for dr,dc in directions:
+                newR,newC = r+dr, c+dc 
+                if (newR<0 or newC<0 or newR == ROWS or newC == COLS or (newR,newC) in vis):
+                    continue
+                newDiff = max(diff, abs(heights[newR][newC] - heights[r][c]))
+                heapq.heappush(minHeap, [newDiff, newR, newC])
+                
+        
